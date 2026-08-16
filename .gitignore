@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Virtual environment
+venv/
+
+# Raw data (downloaded, reproducible via Notebook 01)
+data/raw/
+
+# OS / editor
+.DS_Store
+Thumbs.db

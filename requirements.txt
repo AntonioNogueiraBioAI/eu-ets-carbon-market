@@ -1,0 +1,17 @@
+# Core data stack
+numpy
+pandas
+matplotlib
+seaborn
+plotly
+kaleido
+
+# I/O
+requests
+openpyxl
+xlrd
+
+# Notebooks / export
+jupyter
+nbconvert
+ipykernel
