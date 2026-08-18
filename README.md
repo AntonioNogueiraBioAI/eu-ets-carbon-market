@@ -94,13 +94,11 @@ chart-and-narrative exports (code stripped via `--no-input`) intended for GitHub
   magnitude-not. The free-allocation share is a weak proxy for the carbon cost power generators actually face
   (they buy at auction).
 
-## License & data
+## License
 
-- **Code** (this repository) is licensed under the [MIT License](LICENSE). Feel free to reuse the
-  analysis and scripts with attribution.
-- **Data** is **not** ours — it remains property of its providers: the **EEA** (EU ETS compliance
-  database) and **Ember** (wholesale electricity prices, CC BY 4.0). Download terms and attribution
-  requirements of each provider apply.
+This project is released under the [MIT License](LICENSE). The underlying datasets (EEA EU ETS
+compliance database; Ember wholesale electricity prices, CC BY 4.0) remain subject to their
+respective providers' terms and attribution requirements.
 
 ## Author
 
