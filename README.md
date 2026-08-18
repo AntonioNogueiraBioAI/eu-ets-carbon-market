@@ -79,14 +79,6 @@ Notebooks are idempotent: they cache downloads and rebuild `data/processed/` fro
 The `.ipynb` files hold the full reproducible code; the `reports/*.html` are the clean
 chart-and-narrative exports (code stripped via `--no-input`) intended for GitHub Pages.
 
-## Notebook guide
-
-| Notebook | What it does | Key outputs |
-|---|---|---|
-| `01_data_download.ipynb` | Downloads & sanity-checks both datasets | `data/processed/*.csv` |
-| `02_eda.ipynb` | Trends, allocation, countries, sectors | Charts in `reports/02_eda.html` |
-| `03_insights.ipynb` | Counterfactual, phase economics, carbon↔power linkage | Charts in `reports/03_insights.html` |
-
 ## Methodological notes & honest limitations
 
 - **Scope.** All headline series use the **stationary** scope (activity aggregate `20-99`), which is
@@ -101,6 +93,14 @@ chart-and-narrative exports (code stripped via `--no-input`) intended for GitHub
 - **Carbon↔power correlation** is annual/country-level vs. an hourly market-level price; sign-reliable,
   magnitude-not. The free-allocation share is a weak proxy for the carbon cost power generators actually face
   (they buy at auction).
+
+## License & data
+
+- **Code** (this repository) is licensed under the [MIT License](LICENSE). Feel free to reuse the
+  analysis and scripts with attribution.
+- **Data** is **not** ours — it remains property of its providers: the **EEA** (EU ETS compliance
+  database) and **Ember** (wholesale electricity prices, CC BY 4.0). Download terms and attribution
+  requirements of each provider apply.
 
 ## Author
 
