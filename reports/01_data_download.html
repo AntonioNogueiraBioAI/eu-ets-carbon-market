@@ -7801,7 +7801,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Two-Decades-of-the-EU-Carbon-Market-%E2%80%94-Notebook-01:-Data-Acquisition-&amp;-Caching">Two Decades of the EU Carbon Market — Notebook 01: Data Acquisition &amp; Caching<a class="anchor-link" href="#Two-Decades-of-the-EU-Carbon-Market-%E2%80%94-Notebook-01:-Data-Acquisition-&amp;-Caching">¶</a></h1><p>This is the first notebook of a three-part analysis of the <strong>EU Emissions Trading System (EU ETS)</strong>, 2005–2025.</p>
+<h1 id="Two-Decades-of-the-EU-Carbon-Market---Notebook-01:-Data-Acquisition-&amp;-Caching">Two Decades of the EU Carbon Market - Notebook 01: Data Acquisition &amp; Caching<a class="anchor-link" href="#Two-Decades-of-the-EU-Carbon-Market---Notebook-01:-Data-Acquisition-&amp;-Caching">¶</a></h1><p>This is the first notebook of a three-part analysis of the <strong>EU Emissions Trading System (EU ETS)</strong>, 2005-2025.</p>
 <p><strong>What this notebook does</strong></p>
 <ol>
 <li>Downloads (or re-uses locally cached) copies of the two primary datasets.</li>
@@ -7822,14 +7822,14 @@ a.anchor-link {
 <tbody>
 <tr>
 <td>1</td>
-<td>EEA — EU ETS data viewer dataset (Union Registry, Apr 2026)</td>
-<td>Verified emissions, allocated/free/auctioned allowances, surrendered units by country × activity × year, 2005–2025</td>
+<td>EEA - EU ETS data viewer dataset (Union Registry, Apr 2026)</td>
+<td>Verified emissions, allocated/free/auctioned allowances, surrendered units by country × activity × year, 2005-2025</td>
 <td><code>https://sdi.eea.europa.eu/datashare/s/b9SGaYerAH3HyX9/download</code></td>
 </tr>
 <tr>
 <td>2</td>
-<td>Ember — European wholesale electricity price data</td>
-<td>Daily &amp; monthly day-ahead wholesale power prices (EUR/MWh) for European countries, 2015–present</td>
+<td>Ember - European wholesale electricity price data</td>
+<td>Daily &amp; monthly day-ahead wholesale power prices (EUR/MWh) for European countries, 2015-present</td>
 <td><code>https://files.ember-energy.org/public-downloads/price/outputs/european_wholesale_electricity_price_data_daily.csv</code> (and <code>..._monthly.csv</code>)</td>
 </tr>
 </tbody>
@@ -7873,7 +7873,7 @@ a.anchor-link {
 <h2 id="1.-Download-/-cache-the-EEA-EU-ETS-dataset">1. Download / cache the EEA EU ETS dataset<a class="anchor-link" href="#1.-Download-/-cache-the-EEA-EU-ETS-dataset">¶</a></h2><p>The EEA package is a zip archive containing an Excel workbook (<code>ETS_Database_*.xlsx</code>) with ~84k rows of
 country × activity × year × measure data, plus documentation. We download it once and cache it in <code>data/raw/</code>
 so re-runs are fast and do not hammer the server.</p>
-<p><em>Note:</em> the function below is defensive on purpose — a portfolio analysis should survive a flaky source. If the
+<p><em>Note:</em> the function below is defensive on purpose - a portfolio analysis should survive a flaky source. If the
 zip download fails or the file inside is missing, we transparently fall back to the datahub.io mirror of the same
 EEA dataset and print which source was used.</p>
 </div>
@@ -7886,12 +7886,7 @@ EEA dataset and print which source was used.</p>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>EU ETS data file:</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre> C:\Users\tony_\Documents\Universidade\portfolio\eu-ets-carbon-market\data\raw\eea_eu_ets\eea_t_eu-emission-trading-scheme_p_2005-2025_v01_r00\ETS_Database_April_2026.xlsx
+<pre>EU ETS data file: C:\Users\tony_\Documents\Universidade\portfolio\eu-ets-carbon-market\data\raw\eea_eu_ets\eea_t_eu-emission-trading-scheme_p_2005-2025_v01_r00\ETS_Database_April_2026.xlsx
 Source used:      EEA zip (cached extraction)
 </pre>
 </div>
@@ -8164,10 +8159,10 @@ main_activity_code
 <h3 id="A-note-on-the-structure-of-the-EEA-dataset">A note on the structure of the EEA dataset<a class="anchor-link" href="#A-note-on-the-structure-of-the-EEA-dataset">¶</a></h3><ul>
 <li>Each row is one <code>country_code × main_activity_code × year × measure</code> combination (e.g. <em>Germany × combustion of fuels × 2024 × verified emissions</em>).</li>
 <li><strong>Measures</strong> (<code>citl_information</code>) include verified emissions, total / free / auctioned allowances, and surrendered units.</li>
-<li><strong>Activity codes</strong> follow the Union Registry "main activity type" codes (10 = aviation, 20 = combustion, 21–44 = industry, 50 = maritime, 99 = opt-ins). Two codes are <strong>aggregates</strong>: <code>20-99</code> = <em>all stationary installations</em> and <code>21-99</code> = <em>all industrial installations (excl. combustion)</em>.</li>
-<li>The <code>year</code> column mixes <strong>integers</strong> (2005–2025) with <strong>strings</strong> such as <code>Total 1st trading period (05-07)</code>; we keep the single years and rebuild phase totals ourselves.</li>
+<li><strong>Activity codes</strong> follow the Union Registry "main activity type" codes (10 = aviation, 20 = combustion, 21-44 = industry, 50 = maritime, 99 = opt-ins). Two codes are <strong>aggregates</strong>: <code>20-99</code> = <em>all stationary installations</em> and <code>21-99</code> = <em>all industrial installations (excl. combustion)</em>.</li>
+<li>The <code>year</code> column mixes <strong>integers</strong> (2005-2025) with <strong>strings</strong> such as <code>Total 1st trading period (05-07)</code>; we keep the single years and rebuild phase totals ourselves.</li>
 </ul>
-<p>The aggregate rows <code>20-99</code> are the <strong>canonical country totals</strong> for stationary installations — summing the
+<p>The aggregate rows <code>20-99</code> are the <strong>canonical country totals</strong> for stationary installations - summing the
 individual activity rows reproduces them exactly (we verify this below), while <code>10</code> (aviation) and <code>50</code>
 (maritime) are tracked separately.</p>
 </div>
@@ -8357,7 +8352,7 @@ Ember monthly  shape: (3978, 4)  |  columns: ['Country', 'ISO3 Code', 'Date', 'P
 <h3 id="Ember-data-notes">Ember data notes<a class="anchor-link" href="#Ember-data-notes">¶</a></h3><ul>
 <li>Columns: <code>Country</code>, <code>ISO3 Code</code>, <code>Date</code>, <code>Price (EUR/MWhe)</code>.</li>
 <li>The monthly series starts <strong>2015-01</strong> and runs to the present; prices are monthly averages of day-ahead spot prices.</li>
-<li>We keep the monthly file for the carbon–power linkage in Notebook 03; the daily file stays cached in <code>data/raw/</code>.</li>
+<li>We keep the monthly file for the carbon-power linkage in Notebook 03; the daily file stays cached in <code>data/raw/</code>.</li>
 </ul>
 </div>
 </div>
@@ -8371,9 +8366,9 @@ Ember monthly  shape: (3978, 4)  |  columns: ['Country', 'ISO3 Code', 'Date', 'P
 <h2 id="4.-Build-cleaned,-analysis-ready-datasets">4. Build cleaned, analysis-ready datasets<a class="anchor-link" href="#4.-Build-cleaned,-analysis-ready-datasets">¶</a></h2><p>Two small CSVs are written to <code>data/processed/</code> (these <em>are</em> committed to the repo so reviewers can reproduce
 charts without re-downloading 7.5 MB):</p>
 <ol>
-<li><code>eu_ets_country_year.csv</code> — one row per country × year with the headline measures in million tonnes (stationary aggregate + aviation).</li>
-<li><code>eu_ets_long.csv</code> — long format at country × activity × year granularity for the sector analysis.</li>
-<li><code>ember_prices_monthly.csv</code> — cleaned monthly power prices.</li>
+<li><code>eu_ets_country_year.csv</code> - one row per country × year with the headline measures in million tonnes (stationary aggregate + aviation).</li>
+<li><code>eu_ets_long.csv</code> - long format at country × activity × year granularity for the sector analysis.</li>
+<li><code>ember_prices_monthly.csv</code> - cleaned monthly power prices.</li>
 </ol>
 </div>
 </div>
@@ -8385,12 +8380,7 @@ charts without re-downloading 7.5 MB):</p>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Rows after dropping EU-fund book-keeping entries:</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre> 69299
+<pre>Rows after dropping EU-fund book-keeping entries: 69299
 </pre>
 </div>
 </div>
@@ -8403,7 +8393,12 @@ charts without re-downloading 7.5 MB):</p>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Wrote data/processed/eu_ets_country_year.csv (672, 19)
+<pre>Wrote data/processed/eu_ets_country_year.csv</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre> (672, 19)
 </pre>
 </div>
 </div>
@@ -8768,7 +8763,7 @@ charts without re-downloading 7.5 MB):</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="5.-Round-trip-verification">5. Round-trip verification<a class="anchor-link" href="#5.-Round-trip-verification">¶</a></h2><p>We read the processed files back and confirm shapes and a few aggregate numbers against well-known EU ETS
-figures (e.g. stationary emissions ≈ 2.0 Gt in 2005 and ≈ 1.0 Gt in 2024 — the widely quoted EEA totals).</p>
+figures (e.g. stationary emissions ~ 2.0 Gt in 2005 and ~ 1.0 Gt in 2024 - the widely quoted EEA totals).</p>
 </div>
 </div>
 </div>
@@ -8816,9 +8811,9 @@ Ember countries: 32
 <h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2><ul>
 <li>Cached the EEA EU ETS workbook (or mirror fallback) under <code>data/raw/eea_eu_ets/</code> and the Ember CSVs under <code>data/raw/</code>.</li>
 <li>Built and verified three clean datasets in <code>data/processed/</code>:<ul>
-<li><code>eu_ets_country_year.csv</code> — country × year headline measures (Mt CO2),</li>
-<li><code>eu_ets_long.csv</code> — country × activity × year detail with sector grouping,</li>
-<li><code>ember_prices_monthly.csv</code> — monthly wholesale power prices.</li>
+<li><code>eu_ets_country_year.csv</code> - country × year headline measures (Mt CO2),</li>
+<li><code>eu_ets_long.csv</code> - country × activity × year detail with sector grouping,</li>
+<li><code>ember_prices_monthly.csv</code> - monthly wholesale power prices.</li>
 </ul>
 </li>
 </ul>
