@@ -38,7 +38,7 @@ wholesale electricity prices** (2015-2026).
 ## Repository structure
 
 ```
-eu-ets-carbon-market/
+eu-ets-carbon-market-analysis/
 ├── notebooks/
 │   ├── 01_data_download.ipynb   # download, clean & sanity-check; builds data/processed/*.csv
 │   ├── 02_eda.ipynb             # exploratory analysis: trends, allocation, countries, sectors
