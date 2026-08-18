@@ -7800,8 +7800,7 @@ a.anchor-link {
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="Two-Decades-of-the-EU-Carbon-Market-%E2%80%94-Notebook-01:-Data-Acquisition-&amp;-Caching">Two Decades of the EU Carbon Market — Notebook 01: Data Acquisition &amp; Caching<a class="anchor-link" href="#Two-Decades-of-the-EU-Carbon-Market-%E2%80%94-Notebook-01:-Data-Acquisition-&amp;-Caching">¶</a></h1><p>This is the first notebook of a three-part analysis of the <strong>EU Emissions Trading System (EU ETS)</strong>, 2005–2025.</p>
 <p><strong>What this notebook does</strong></p>
 <ol>
@@ -7844,88 +7843,18 @@ a.anchor-link {
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="0.-Setup">0. Setup<a class="anchor-link" href="#0.-Setup">¶</a></h2><p>We silence non-essential warnings so the executed report stays clean, and define the paths and a shared visual style used by all notebooks in the project.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=948736c7">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-
-<span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">)</span>
-<span class="n">sns</span><span class="o">.</span><span class="n">set_theme</span><span class="p">(</span><span class="n">style</span><span class="o">=</span><span class="s2">"whitegrid"</span><span class="p">)</span>
-<span class="n">pd</span><span class="o">.</span><span class="n">set_option</span><span class="p">(</span><span class="s2">"display.float_format"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">,.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-
-<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span>
-    <span class="s2">"figure.dpi"</span><span class="p">:</span> <span class="mi">110</span><span class="p">,</span>
-    <span class="s2">"figure.figsize"</span><span class="p">:</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">5.5</span><span class="p">),</span>
-    <span class="s2">"axes.spines.top"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="s2">"axes.spines.right"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="s2">"axes.grid"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="s2">"grid.alpha"</span><span class="p">:</span> <span class="mf">0.30</span><span class="p">,</span>
-    <span class="s2">"axes.titlesize"</span><span class="p">:</span> <span class="mi">13</span><span class="p">,</span>
-    <span class="s2">"axes.titleweight"</span><span class="p">:</span> <span class="s2">"bold"</span><span class="p">,</span>
-    <span class="s2">"axes.labelsize"</span><span class="p">:</span> <span class="mi">11</span><span class="p">,</span>
-    <span class="s2">"legend.frameon"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="s2">"font.size"</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
-<span class="p">})</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=04881d72">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Anchor paths to the project root regardless of the working directory</span>
-<span class="c1"># (nbconvert executes kernels with cwd = the notebook folder).</span>
-<span class="n">_cwd</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span>
-<span class="n">ROOT</span> <span class="o">=</span> <span class="n">_cwd</span> <span class="k">if</span> <span class="n">_cwd</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">"eu-ets-carbon-market"</span> <span class="k">else</span> <span class="n">_cwd</span><span class="o">.</span><span class="n">parent</span>
-<span class="k">for</span> <span class="n">_parent</span> <span class="ow">in</span> <span class="p">[</span><span class="n">ROOT</span><span class="p">,</span> <span class="o">*</span><span class="n">ROOT</span><span class="o">.</span><span class="n">parents</span><span class="p">]:</span>
-    <span class="k">if</span> <span class="p">(</span><span class="n">_parent</span> <span class="o">/</span> <span class="s2">"notebooks"</span><span class="p">)</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
-        <span class="n">ROOT</span> <span class="o">=</span> <span class="n">_parent</span>
-        <span class="k">break</span>
-<span class="n">RAW</span> <span class="o">=</span> <span class="n">ROOT</span> <span class="o">/</span> <span class="s2">"data"</span> <span class="o">/</span> <span class="s2">"raw"</span>
-<span class="n">PROC</span> <span class="o">=</span> <span class="n">ROOT</span> <span class="o">/</span> <span class="s2">"data"</span> <span class="o">/</span> <span class="s2">"processed"</span>
-<span class="n">RAW</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">PROC</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-
-<span class="n">EEA_ZIP_URL</span> <span class="o">=</span> <span class="s2">"https://sdi.eea.europa.eu/datashare/s/b9SGaYerAH3HyX9/download"</span>
-<span class="n">EEA_MIRROR_URL</span> <span class="o">=</span> <span class="s2">"https://datahub.io/core/eu-emissions-trading-system/r/eu-ets.csv"</span>
-<span class="n">EMBER_DAILY_URL</span> <span class="o">=</span> <span class="s2">"https://files.ember-energy.org/public-downloads/price/outputs/european_wholesale_electricity_price_data_daily.csv"</span>
-<span class="n">EMBER_MONTHLY_URL</span> <span class="o">=</span> <span class="s2">"https://files.ember-energy.org/public-downloads/price/outputs/european_wholesale_electricity_price_data_monthly.csv"</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Project root:"</span><span class="p">,</span> <span class="n">ROOT</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs jp-mod-noInput" id="cell-id=948736c7">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=04881d72">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Project root: C:\Users\tony_\Documents\Universidade\portfolio\eu-ets-carbon-market
 </pre>
@@ -7933,150 +7862,14 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=c37e9316">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># EU ETS trading phases</span>
-<span class="n">PHASES</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="mi">1</span><span class="p">:</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Phase 1"</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Phase 1</span><span class="se">\n</span><span class="s2">(2005</span><span class="se">\u2013</span><span class="s2">07)"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="mi">2005</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">:</span> <span class="mi">2007</span><span class="p">,</span> <span class="s2">"note"</span><span class="p">:</span> <span class="s2">"Learning-by-doing period"</span><span class="p">},</span>
-    <span class="mi">2</span><span class="p">:</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Phase 2"</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Phase 2</span><span class="se">\n</span><span class="s2">(2008</span><span class="se">\u2013</span><span class="s2">12)"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="mi">2008</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">:</span> <span class="mi">2012</span><span class="p">,</span> <span class="s2">"note"</span><span class="p">:</span> <span class="s2">"Kyoto-aligned"</span><span class="p">},</span>
-    <span class="mi">3</span><span class="p">:</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Phase 3"</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Phase 3</span><span class="se">\n</span><span class="s2">(2013</span><span class="se">\u2013</span><span class="s2">20)"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="mi">2013</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">:</span> <span class="mi">2020</span><span class="p">,</span> <span class="s2">"note"</span><span class="p">:</span> <span class="s2">"EU-wide cap, auctioning"</span><span class="p">},</span>
-    <span class="mi">4</span><span class="p">:</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Phase 4"</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Phase 4</span><span class="se">\n</span><span class="s2">(2021</span><span class="se">\u2013</span><span class="s2">30)"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="mi">2021</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">:</span> <span class="mi">2030</span><span class="p">,</span> <span class="s2">"note"</span><span class="p">:</span> <span class="s2">"LRF 2.2%, MSR"</span><span class="p">},</span>
-<span class="p">}</span>
-<span class="n">PHASE_COLORS</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="s2">"#7f7f7f"</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span> <span class="s2">"#4c72b0"</span><span class="p">,</span> <span class="mi">3</span><span class="p">:</span> <span class="s2">"#dd8452"</span><span class="p">,</span> <span class="mi">4</span><span class="p">:</span> <span class="s2">"#55a868"</span><span class="p">}</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">phase_of</span><span class="p">(</span><span class="n">year</span><span class="p">):</span>
-    <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">info</span> <span class="ow">in</span> <span class="n">PHASES</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-        <span class="k">if</span> <span class="n">info</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">year</span> <span class="o">&lt;=</span> <span class="n">info</span><span class="p">[</span><span class="s2">"end"</span><span class="p">]:</span>
-            <span class="k">return</span> <span class="n">p</span>
-    <span class="k">return</span> <span class="kc">None</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">shade_phases</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">2005</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="mi">2026</span><span class="p">):</span>
-    <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">info</span> <span class="ow">in</span> <span class="n">PHASES</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-        <span class="k">if</span> <span class="n">info</span><span class="p">[</span><span class="s2">"end"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">start</span><span class="p">:</span>
-            <span class="k">continue</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">axvspan</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">info</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]),</span> <span class="nb">min</span><span class="p">(</span><span class="n">end</span><span class="p">,</span> <span class="n">info</span><span class="p">[</span><span class="s2">"end"</span><span class="p">]),</span>
-                   <span class="n">color</span><span class="o">=</span><span class="n">PHASE_COLORS</span><span class="p">[</span><span class="n">p</span><span class="p">],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.08</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">info</span> <span class="ow">in</span> <span class="n">PHASES</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-        <span class="k">if</span> <span class="n">start</span> <span class="o">&lt;=</span> <span class="n">info</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">end</span><span class="p">:</span>
-            <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">"end"</span><span class="p">],</span> <span class="n">end</span><span class="p">)</span> <span class="o">-</span> <span class="n">info</span><span class="p">[</span><span class="s2">"start"</span><span class="p">])</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span>
-                    <span class="n">ax</span><span class="o">.</span><span class="n">get_ylim</span><span class="p">()[</span><span class="mi">1</span><span class="p">],</span> <span class="n">info</span><span class="p">[</span><span class="s2">"name"</span><span class="p">],</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"top"</span><span class="p">,</span>
-                    <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#555555"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.9</span><span class="p">)</span>
-
-<span class="n">COUNTRY_NAMES</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"AT"</span><span class="p">:</span> <span class="s2">"Austria"</span><span class="p">,</span> <span class="s2">"BE"</span><span class="p">:</span> <span class="s2">"Belgium"</span><span class="p">,</span> <span class="s2">"BG"</span><span class="p">:</span> <span class="s2">"Bulgaria"</span><span class="p">,</span> <span class="s2">"CY"</span><span class="p">:</span> <span class="s2">"Cyprus"</span><span class="p">,</span>
-    <span class="s2">"CZ"</span><span class="p">:</span> <span class="s2">"Czechia"</span><span class="p">,</span> <span class="s2">"DE"</span><span class="p">:</span> <span class="s2">"Germany"</span><span class="p">,</span> <span class="s2">"DK"</span><span class="p">:</span> <span class="s2">"Denmark"</span><span class="p">,</span> <span class="s2">"EE"</span><span class="p">:</span> <span class="s2">"Estonia"</span><span class="p">,</span>
-    <span class="s2">"ES"</span><span class="p">:</span> <span class="s2">"Spain"</span><span class="p">,</span> <span class="s2">"FI"</span><span class="p">:</span> <span class="s2">"Finland"</span><span class="p">,</span> <span class="s2">"FR"</span><span class="p">:</span> <span class="s2">"France"</span><span class="p">,</span> <span class="s2">"GB"</span><span class="p">:</span> <span class="s2">"United Kingdom"</span><span class="p">,</span>
-    <span class="s2">"GR"</span><span class="p">:</span> <span class="s2">"Greece"</span><span class="p">,</span> <span class="s2">"HR"</span><span class="p">:</span> <span class="s2">"Croatia"</span><span class="p">,</span> <span class="s2">"HU"</span><span class="p">:</span> <span class="s2">"Hungary"</span><span class="p">,</span> <span class="s2">"IE"</span><span class="p">:</span> <span class="s2">"Ireland"</span><span class="p">,</span>
-    <span class="s2">"IS"</span><span class="p">:</span> <span class="s2">"Iceland"</span><span class="p">,</span> <span class="s2">"IT"</span><span class="p">:</span> <span class="s2">"Italy"</span><span class="p">,</span> <span class="s2">"LI"</span><span class="p">:</span> <span class="s2">"Liechtenstein"</span><span class="p">,</span> <span class="s2">"LT"</span><span class="p">:</span> <span class="s2">"Lithuania"</span><span class="p">,</span>
-    <span class="s2">"LU"</span><span class="p">:</span> <span class="s2">"Luxembourg"</span><span class="p">,</span> <span class="s2">"LV"</span><span class="p">:</span> <span class="s2">"Latvia"</span><span class="p">,</span> <span class="s2">"MT"</span><span class="p">:</span> <span class="s2">"Malta"</span><span class="p">,</span> <span class="s2">"NL"</span><span class="p">:</span> <span class="s2">"Netherlands"</span><span class="p">,</span>
-    <span class="s2">"NO"</span><span class="p">:</span> <span class="s2">"Norway"</span><span class="p">,</span> <span class="s2">"PL"</span><span class="p">:</span> <span class="s2">"Poland"</span><span class="p">,</span> <span class="s2">"PT"</span><span class="p">:</span> <span class="s2">"Portugal"</span><span class="p">,</span> <span class="s2">"RO"</span><span class="p">:</span> <span class="s2">"Romania"</span><span class="p">,</span>
-    <span class="s2">"SE"</span><span class="p">:</span> <span class="s2">"Sweden"</span><span class="p">,</span> <span class="s2">"SI"</span><span class="p">:</span> <span class="s2">"Slovenia"</span><span class="p">,</span> <span class="s2">"SK"</span><span class="p">:</span> <span class="s2">"Slovakia"</span><span class="p">,</span> <span class="s2">"XI"</span><span class="p">:</span> <span class="s2">"N. Ireland (UK)"</span><span class="p">,</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=28ce4d3e">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Activity code -&gt; name (EEA/Union Registry main activity types)</span>
-<span class="n">ACTIVITY_NAMES</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"10"</span><span class="p">:</span> <span class="s2">"Aviation"</span><span class="p">,</span>
-    <span class="s2">"20"</span><span class="p">:</span> <span class="s2">"Combustion of fuels (power &amp; heat)"</span><span class="p">,</span>
-    <span class="s2">"21"</span><span class="p">:</span> <span class="s2">"Refining of mineral oil"</span><span class="p">,</span>
-    <span class="s2">"22"</span><span class="p">:</span> <span class="s2">"Production of coke"</span><span class="p">,</span>
-    <span class="s2">"23"</span><span class="p">:</span> <span class="s2">"Metal ore roasting or sintering"</span><span class="p">,</span>
-    <span class="s2">"24"</span><span class="p">:</span> <span class="s2">"Production of pig iron or steel"</span><span class="p">,</span>
-    <span class="s2">"25"</span><span class="p">:</span> <span class="s2">"Production or processing of ferrous metals"</span><span class="p">,</span>
-    <span class="s2">"26"</span><span class="p">:</span> <span class="s2">"Production of primary aluminium"</span><span class="p">,</span>
-    <span class="s2">"27"</span><span class="p">:</span> <span class="s2">"Production of secondary aluminium"</span><span class="p">,</span>
-    <span class="s2">"28"</span><span class="p">:</span> <span class="s2">"Production or processing of non-ferrous metals"</span><span class="p">,</span>
-    <span class="s2">"29"</span><span class="p">:</span> <span class="s2">"Production of cement clinker"</span><span class="p">,</span>
-    <span class="s2">"30"</span><span class="p">:</span> <span class="s2">"Production of lime (or calcination of dolomite/magnesite)"</span><span class="p">,</span>
-    <span class="s2">"31"</span><span class="p">:</span> <span class="s2">"Manufacture of glass"</span><span class="p">,</span>
-    <span class="s2">"32"</span><span class="p">:</span> <span class="s2">"Manufacture of ceramics"</span><span class="p">,</span>
-    <span class="s2">"33"</span><span class="p">:</span> <span class="s2">"Manufacture of mineral wool"</span><span class="p">,</span>
-    <span class="s2">"34"</span><span class="p">:</span> <span class="s2">"Production or processing of gypsum or plasterboard"</span><span class="p">,</span>
-    <span class="s2">"35"</span><span class="p">:</span> <span class="s2">"Production of pulp"</span><span class="p">,</span>
-    <span class="s2">"36"</span><span class="p">:</span> <span class="s2">"Production of paper or cardboard"</span><span class="p">,</span>
-    <span class="s2">"37"</span><span class="p">:</span> <span class="s2">"Production of carbon black"</span><span class="p">,</span>
-    <span class="s2">"38"</span><span class="p">:</span> <span class="s2">"Production of nitric acid"</span><span class="p">,</span>
-    <span class="s2">"39"</span><span class="p">:</span> <span class="s2">"Production of adipic acid"</span><span class="p">,</span>
-    <span class="s2">"40"</span><span class="p">:</span> <span class="s2">"Production of glyoxal and glyoxylic acid"</span><span class="p">,</span>
-    <span class="s2">"41"</span><span class="p">:</span> <span class="s2">"Production of ammonia"</span><span class="p">,</span>
-    <span class="s2">"42"</span><span class="p">:</span> <span class="s2">"Production of bulk chemicals"</span><span class="p">,</span>
-    <span class="s2">"43"</span><span class="p">:</span> <span class="s2">"Production of hydrogen and synthesis gas"</span><span class="p">,</span>
-    <span class="s2">"44"</span><span class="p">:</span> <span class="s2">"Production of soda ash and sodium bicarbonate"</span><span class="p">,</span>
-    <span class="s2">"45"</span><span class="p">:</span> <span class="s2">"Capture of greenhouse gases"</span><span class="p">,</span>
-    <span class="s2">"50"</span><span class="p">:</span> <span class="s2">"Maritime transport"</span><span class="p">,</span>
-    <span class="s2">"99"</span><span class="p">:</span> <span class="s2">"Other activity opted-in under Art. 24"</span><span class="p">,</span>
-<span class="p">}</span>
-
-<span class="c1"># Activity code -&gt; broad sector group (for sector structure analysis)</span>
-<span class="n">SECTOR_GROUPS</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"10"</span><span class="p">:</span> <span class="s2">"Aviation"</span><span class="p">,</span>
-    <span class="s2">"20"</span><span class="p">:</span> <span class="s2">"Power &amp; heat (combustion)"</span><span class="p">,</span>
-    <span class="s2">"21"</span><span class="p">:</span> <span class="s2">"Refineries"</span><span class="p">,</span>
-    <span class="s2">"22"</span><span class="p">:</span> <span class="s2">"Iron &amp; steel / coke / metal ore"</span><span class="p">,</span>
-    <span class="s2">"23"</span><span class="p">:</span> <span class="s2">"Iron &amp; steel / coke / metal ore"</span><span class="p">,</span>
-    <span class="s2">"24"</span><span class="p">:</span> <span class="s2">"Iron &amp; steel / coke / metal ore"</span><span class="p">,</span>
-    <span class="s2">"25"</span><span class="p">:</span> <span class="s2">"Iron &amp; steel / coke / metal ore"</span><span class="p">,</span>
-    <span class="s2">"26"</span><span class="p">:</span> <span class="s2">"Other metals"</span><span class="p">,</span>
-    <span class="s2">"27"</span><span class="p">:</span> <span class="s2">"Other metals"</span><span class="p">,</span>
-    <span class="s2">"28"</span><span class="p">:</span> <span class="s2">"Other metals"</span><span class="p">,</span>
-    <span class="s2">"29"</span><span class="p">:</span> <span class="s2">"Cement &amp; lime"</span><span class="p">,</span>
-    <span class="s2">"30"</span><span class="p">:</span> <span class="s2">"Cement &amp; lime"</span><span class="p">,</span>
-    <span class="s2">"31"</span><span class="p">:</span> <span class="s2">"Other non-metallic minerals"</span><span class="p">,</span>
-    <span class="s2">"32"</span><span class="p">:</span> <span class="s2">"Other non-metallic minerals"</span><span class="p">,</span>
-    <span class="s2">"33"</span><span class="p">:</span> <span class="s2">"Other non-metallic minerals"</span><span class="p">,</span>
-    <span class="s2">"34"</span><span class="p">:</span> <span class="s2">"Other non-metallic minerals"</span><span class="p">,</span>
-    <span class="s2">"35"</span><span class="p">:</span> <span class="s2">"Pulp &amp; paper"</span><span class="p">,</span>
-    <span class="s2">"36"</span><span class="p">:</span> <span class="s2">"Pulp &amp; paper"</span><span class="p">,</span>
-    <span class="s2">"37"</span><span class="p">:</span> <span class="s2">"Chemicals"</span><span class="p">,</span>
-    <span class="s2">"38"</span><span class="p">:</span> <span class="s2">"Chemicals"</span><span class="p">,</span>
-    <span class="s2">"39"</span><span class="p">:</span> <span class="s2">"Chemicals"</span><span class="p">,</span>
-    <span class="s2">"40"</span><span class="p">:</span> <span class="s2">"Chemicals"</span><span class="p">,</span>
-    <span class="s2">"41"</span><span class="p">:</span> <span class="s2">"Chemicals"</span><span class="p">,</span>
-    <span class="s2">"42"</span><span class="p">:</span> <span class="s2">"Chemicals"</span><span class="p">,</span>
-    <span class="s2">"43"</span><span class="p">:</span> <span class="s2">"Chemicals"</span><span class="p">,</span>
-    <span class="s2">"44"</span><span class="p">:</span> <span class="s2">"Chemicals"</span><span class="p">,</span>
-    <span class="s2">"45"</span><span class="p">:</span> <span class="s2">"Other"</span><span class="p">,</span>
-    <span class="s2">"50"</span><span class="p">:</span> <span class="s2">"Maritime"</span><span class="p">,</span>
-    <span class="s2">"99"</span><span class="p">:</span> <span class="s2">"Other"</span><span class="p">,</span>
-<span class="p">}</span>
-
-<span class="c1"># Measures used throughout the analysis</span>
-<span class="n">MEASURES</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"verified"</span><span class="p">:</span> <span class="s2">"2. Verified emissions"</span><span class="p">,</span>
-    <span class="s2">"allocated"</span><span class="p">:</span> <span class="s2">"1. Total allocated allowances (EUA or EUAA)"</span><span class="p">,</span>
-    <span class="s2">"free"</span><span class="p">:</span> <span class="s2">"1.1 Freely allocated allowances"</span><span class="p">,</span>
-    <span class="s2">"auctioned"</span><span class="p">:</span> <span class="s2">"1.3 Allowances auctioned or sold (EUAs and EUAAs)"</span><span class="p">,</span>
-    <span class="s2">"surrendered"</span><span class="p">:</span> <span class="s2">"4. Total surrendered units"</span><span class="p">,</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs jp-mod-noInput" id="cell-id=c37e9316">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs jp-mod-noInput" id="cell-id=28ce4d3e">
 </div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ab6e6666">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="1.-Download-/-cache-the-EEA-EU-ETS-dataset">1. Download / cache the EEA EU ETS dataset<a class="anchor-link" href="#1.-Download-/-cache-the-EEA-EU-ETS-dataset">¶</a></h2><p>The EEA package is a zip archive containing an Excel workbook (<code>ETS_Database_*.xlsx</code>) with ~84k rows of
 country × activity × year × measure data, plus documentation. We download it once and cache it in <code>data/raw/</code>
 so re-runs are fast and do not hammer the server.</p>
@@ -8086,71 +7879,17 @@ EEA dataset and print which source was used.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d81cb288">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span><span class="o">,</span><span class="w"> </span><span class="nn">zipfile</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">ensure_eea_data</span><span class="p">(</span><span class="n">eea_zip_url</span><span class="p">,</span> <span class="n">mirror_url</span><span class="p">,</span> <span class="n">raw_dir</span><span class="p">,</span> <span class="n">extract_dir</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">'''Return path to the EEA EU ETS CSV/XLSX plus a short provenance string.'''</span>
-    <span class="n">extract_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">extract_dir</span><span class="p">)</span>
-    <span class="c1"># 1) already extracted workbook present?</span>
-    <span class="n">found</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">extract_dir</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"**/ETS_Database_*.xlsx"</span><span class="p">))</span>
-    <span class="k">if</span> <span class="n">found</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">found</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"EEA zip (cached extraction)"</span>
-    <span class="c1"># 2) raw mirror CSV already present?</span>
-    <span class="n">mirror</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">raw_dir</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"eu_ets_mirror.csv"</span>
-    <span class="k">if</span> <span class="n">mirror</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
-        <span class="k">return</span> <span class="n">mirror</span><span class="p">,</span> <span class="s2">"datahub.io mirror (cached)"</span>
-    <span class="c1"># 3) download the EEA zip</span>
-    <span class="n">zip_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">raw_dir</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"eea_eu_ets.zip"</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="n">r</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">eea_zip_url</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">180</span><span class="p">)</span>
-        <span class="n">r</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
-        <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"content-type"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"application/zip"</span><span class="p">):</span>
-            <span class="n">zip_path</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">content</span><span class="p">)</span>
-            <span class="k">with</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="n">zip_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">z</span><span class="p">:</span>
-                <span class="n">z</span><span class="o">.</span><span class="n">extractall</span><span class="p">(</span><span class="n">extract_dir</span><span class="p">)</span>
-            <span class="n">found</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">extract_dir</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"**/ETS_Database_*.xlsx"</span><span class="p">))</span>
-            <span class="k">if</span> <span class="n">found</span><span class="p">:</span>
-                <span class="k">return</span> <span class="n">found</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"EEA zip (live download)"</span>
-    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">"EEA zip download failed:"</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">exc</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
-    <span class="c1"># 4) fall back to the datahub.io mirror</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="n">r</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">mirror_url</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">180</span><span class="p">)</span>
-        <span class="n">r</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
-        <span class="n">mirror</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">content</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">mirror</span><span class="p">,</span> <span class="s2">"datahub.io mirror (live download)"</span>
-    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Both EEA zip and datahub mirror failed."</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
-
-<span class="n">eea_file</span><span class="p">,</span> <span class="n">eea_prov</span> <span class="o">=</span> <span class="n">ensure_eea_data</span><span class="p">(</span>
-    <span class="n">EEA_ZIP_URL</span><span class="p">,</span> <span class="n">EEA_MIRROR_URL</span><span class="p">,</span> <span class="n">RAW</span><span class="p">,</span> <span class="n">RAW</span> <span class="o">/</span> <span class="s2">"eea_eu_ets"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"EU ETS data file:"</span><span class="p">,</span> <span class="n">eea_file</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Source used:     "</span><span class="p">,</span> <span class="n">eea_prov</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=d81cb288">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>EU ETS data file:</pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre> C:\Users\tony_\Documents\Universidade\portfolio\eu-ets-carbon-market\data\raw\eea_eu_ets\eea_t_eu-emission-trading-scheme_p_2005-2025_v01_r00\ETS_Database_April_2026.xlsx
 Source used:      EEA zip (cached extraction)
@@ -8159,33 +7898,12 @@ Source used:      EEA zip (cached extraction)
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=12876548">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="k">if</span> <span class="n">eea_file</span><span class="o">.</span><span class="n">suffix</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s2">".xlsx"</span><span class="p">:</span>
-    <span class="n">eea_raw</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_excel</span><span class="p">(</span><span class="n">eea_file</span><span class="p">,</span> <span class="n">engine</span><span class="o">=</span><span class="s2">"openpyxl"</span><span class="p">)</span>
-<span class="k">else</span><span class="p">:</span>
-    <span class="n">eea_raw</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">eea_file</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"EU ETS raw shape:"</span><span class="p">,</span> <span class="n">eea_raw</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Columns:"</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">eea_raw</span><span class="o">.</span><span class="n">columns</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Dtypes:"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">eea_raw</span><span class="o">.</span><span class="n">dtypes</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=12876548">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>EU ETS raw shape: (83906, 9)
 
@@ -8206,26 +7924,12 @@ unit                       str
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d094bde7">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">eea_raw</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=d094bde7">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[7]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -8384,30 +8088,12 @@ unit                       str
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ef1cf606">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"Rows per measure (citl_information):"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">eea_raw</span><span class="p">[</span><span class="s2">"citl_information"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Rows per activity code:"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">eea_raw</span><span class="p">[</span><span class="s2">"main_activity_code"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=ef1cf606">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Rows per measure (citl_information):
 citl_information
@@ -8474,8 +8160,7 @@ main_activity_code
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="A-note-on-the-structure-of-the-EEA-dataset">A note on the structure of the EEA dataset<a class="anchor-link" href="#A-note-on-the-structure-of-the-EEA-dataset">¶</a></h3><ul>
 <li>Each row is one <code>country_code × main_activity_code × year × measure</code> combination (e.g. <em>Germany × combustion of fuels × 2024 × verified emissions</em>).</li>
 <li><strong>Measures</strong> (<code>citl_information</code>) include verified emissions, total / free / auctioned allowances, and surrendered units.</li>
@@ -8493,42 +8178,17 @@ individual activity rows reproduces them exactly (we verify this below), while <
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="2.-Sanity-checks-on-the-EU-ETS-data">2. Sanity checks on the EU ETS data<a class="anchor-link" href="#2.-Sanity-checks-on-the-EU-ETS-data">¶</a></h2>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8ca6e2fd">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># keep single years only (drop the string 'Total ... trading period' rows)</span>
-<span class="n">eea</span> <span class="o">=</span> <span class="n">eea_raw</span><span class="p">[</span><span class="n">eea_raw</span><span class="p">[</span><span class="s2">"year"</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">y</span><span class="p">:</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">)))]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-<span class="n">eea</span><span class="p">[</span><span class="s2">"year"</span><span class="p">]</span> <span class="o">=</span> <span class="n">eea</span><span class="p">[</span><span class="s2">"year"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Single-year rows kept:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">eea</span><span class="p">),</span> <span class="s2">"of"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">eea_raw</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Year range:"</span><span class="p">,</span> <span class="n">eea</span><span class="p">[</span><span class="s2">"year"</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="s2">"-"</span><span class="p">,</span> <span class="n">eea</span><span class="p">[</span><span class="s2">"year"</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Distinct countries:"</span><span class="p">,</span> <span class="n">eea</span><span class="p">[</span><span class="s2">"country_code"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">())</span>
-
-<span class="c1"># non-negative values?</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Negative values in 'value':"</span><span class="p">,</span> <span class="p">(</span><span class="n">eea</span><span class="p">[</span><span class="s2">"value"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Missing values per column:"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">eea</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=8ca6e2fd">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Single-year rows kept: 69467 of 83906
 Year range: 2005 - 2025
@@ -8550,32 +8210,12 @@ unit                    0
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7ad7fb15">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># sanity: does the sum of individual stationary activities match the 20-99 aggregate?</span>
-<span class="n">v</span> <span class="o">=</span> <span class="n">eea</span><span class="p">[</span><span class="n">eea</span><span class="p">[</span><span class="s2">"citl_information"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"2. Verified emissions"</span><span class="p">]</span>
-<span class="n">ind</span> <span class="o">=</span> <span class="n">v</span><span class="p">[</span><span class="o">~</span><span class="n">v</span><span class="p">[</span><span class="s2">"main_activity_code"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="s2">"20-99"</span><span class="p">,</span> <span class="s2">"21-99"</span><span class="p">,</span> <span class="s2">"10"</span><span class="p">,</span> <span class="s2">"50"</span><span class="p">])]</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"country_code"</span><span class="p">,</span> <span class="s2">"year"</span><span class="p">])[</span><span class="s2">"value"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
-<span class="n">agg</span> <span class="o">=</span> <span class="n">v</span><span class="p">[</span><span class="n">v</span><span class="p">[</span><span class="s2">"main_activity_code"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"20-99"</span><span class="p">]</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"country_code"</span><span class="p">,</span> <span class="s2">"year"</span><span class="p">])[</span><span class="s2">"value"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
-<span class="n">diff_mt</span> <span class="o">=</span> <span class="p">((</span><span class="n">ind</span> <span class="o">-</span> <span class="n">agg</span><span class="p">)</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span> <span class="o">/</span> <span class="mf">1e6</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Max |sum(individual) - 20-99 aggregate| = </span><span class="si">{</span><span class="n">diff_mt</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> Mt CO2  -&gt; consistent"</span> <span class="k">if</span> <span class="n">diff_mt</span> <span class="o">&lt;</span> <span class="mf">0.01</span>
-      <span class="k">else</span> <span class="sa">f</span><span class="s2">"WARNING: inconsistency </span><span class="si">{</span><span class="n">diff_mt</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> Mt"</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=7ad7fb15">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Max |sum(individual) - 20-99 aggregate| = 0.0000 Mt CO2  -&gt; consistent
 </pre>
@@ -8588,53 +8228,23 @@ unit                    0
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="3.-Download-/-cache-the-Ember-wholesale-electricity-price-data">3. Download / cache the Ember wholesale electricity price data<a class="anchor-link" href="#3.-Download-/-cache-the-Ember-wholesale-electricity-price-data">¶</a></h2><p>Ember publishes cleaned, day-ahead wholesale electricity prices for European countries in <strong>daily</strong> and
 <strong>monthly</strong> granularity. We cache both; the analysis itself uses the monthly file.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b0200326">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">ensure_csv</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">dest</span><span class="p">):</span>
-    <span class="n">dest</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">dest</span><span class="p">)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">dest</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
-        <span class="n">r</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">180</span><span class="p">)</span>
-        <span class="n">r</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
-        <span class="n">dest</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">content</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">dest</span>
-
-<span class="n">ember_daily_file</span> <span class="o">=</span> <span class="n">ensure_csv</span><span class="p">(</span><span class="n">EMBER_DAILY_URL</span><span class="p">,</span> <span class="n">RAW</span> <span class="o">/</span> <span class="s2">"ember_wholesale_daily.csv"</span><span class="p">)</span>
-<span class="n">ember_monthly_file</span> <span class="o">=</span> <span class="n">ensure_csv</span><span class="p">(</span><span class="n">EMBER_MONTHLY_URL</span><span class="p">,</span> <span class="n">RAW</span> <span class="o">/</span> <span class="s2">"ember_wholesale_monthly.csv"</span><span class="p">)</span>
-
-<span class="n">ember_daily</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ember_daily_file</span><span class="p">)</span>
-<span class="n">ember_monthly</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ember_monthly_file</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">df</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"daily"</span><span class="p">,</span> <span class="n">ember_daily</span><span class="p">),</span> <span class="p">(</span><span class="s2">"monthly"</span><span class="p">,</span> <span class="n">ember_monthly</span><span class="p">)]:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Ember </span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">8s</span><span class="si">}</span><span class="s2"> shape: </span><span class="si">{</span><span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">  |  columns: </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=b0200326">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Ember daily    shape: (120503, 4)  |  columns: ['Country', 'ISO3 Code', 'Date', 'Price (EUR/MWhe)']</pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>
 Ember monthly  shape: (3978, 4)  |  columns: ['Country', 'ISO3 Code', 'Date', 'Price (EUR/MWhe)']
@@ -8643,26 +8253,12 @@ Ember monthly  shape: (3978, 4)  |  columns: ['Country', 'ISO3 Code', 'Date', 'P
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=12491fd8">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">ember_monthly</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=12491fd8">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[12]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -8757,8 +8353,7 @@ Ember monthly  shape: (3978, 4)  |  columns: ['Country', 'ISO3 Code', 'Date', 'P
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="Ember-data-notes">Ember data notes<a class="anchor-link" href="#Ember-data-notes">¶</a></h3><ul>
 <li>Columns: <code>Country</code>, <code>ISO3 Code</code>, <code>Date</code>, <code>Price (EUR/MWhe)</code>.</li>
 <li>The monthly series starts <strong>2015-01</strong> and runs to the present; prices are monthly averages of day-ahead spot prices.</li>
@@ -8772,8 +8367,7 @@ Ember monthly  shape: (3978, 4)  |  columns: ['Country', 'ISO3 Code', 'Date', 'P
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="4.-Build-cleaned,-analysis-ready-datasets">4. Build cleaned, analysis-ready datasets<a class="anchor-link" href="#4.-Build-cleaned,-analysis-ready-datasets">¶</a></h2><p>Two small CSVs are written to <code>data/processed/</code> (these <em>are</em> committed to the repo so reviewers can reproduce
 charts without re-downloading 7.5 MB):</p>
 <ol>
@@ -8784,38 +8378,17 @@ charts without re-downloading 7.5 MB):</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1ca7a5f1">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">FUNDS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Innovation fund"</span><span class="p">,</span> <span class="s2">"Modernisation Fund"</span><span class="p">,</span> <span class="s2">"NER 300 auctions"</span><span class="p">,</span> <span class="s2">"RRF"</span><span class="p">]</span>
-<span class="n">AGG_CODES</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"20-99"</span><span class="p">,</span> <span class="s2">"21-99"</span><span class="p">]</span>
-
-<span class="n">eea_clean</span> <span class="o">=</span> <span class="n">eea</span><span class="p">[</span><span class="o">~</span><span class="n">eea</span><span class="p">[</span><span class="s2">"country_code"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">FUNDS</span><span class="p">)]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-<span class="n">eea_clean</span><span class="p">[</span><span class="s2">"phase"</span><span class="p">]</span> <span class="o">=</span> <span class="n">eea_clean</span><span class="p">[</span><span class="s2">"year"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">phase_of</span><span class="p">)</span>
-<span class="n">eea_clean</span><span class="p">[</span><span class="s2">"country_name"</span><span class="p">]</span> <span class="o">=</span> <span class="n">eea_clean</span><span class="p">[</span><span class="s2">"country_code"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">COUNTRY_NAMES</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Rows after dropping EU-fund book-keeping entries:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">eea_clean</span><span class="p">))</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=1ca7a5f1">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Rows after dropping EU-fund book-keeping entries:</pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre> 69299
 </pre>
@@ -8823,61 +8396,18 @@ charts without re-downloading 7.5 MB):</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c6f08622">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ---- 1) country x year matrix (headline measures, Mt CO2) ----</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">pull_measure</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">measure</span><span class="p">,</span> <span class="n">activity</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-    <span class="n">sub</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"citl_information"</span><span class="p">]</span> <span class="o">==</span> <span class="n">measure</span><span class="p">]</span>
-    <span class="k">if</span> <span class="n">activity</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">sub</span> <span class="o">=</span> <span class="n">sub</span><span class="p">[</span><span class="n">sub</span><span class="p">[</span><span class="s2">"main_activity_code"</span><span class="p">]</span> <span class="o">==</span> <span class="n">activity</span><span class="p">]</span>
-    <span class="k">return</span> <span class="n">sub</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"country_code"</span><span class="p">,</span> <span class="s2">"year"</span><span class="p">])[</span><span class="s2">"value"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="mf">1e6</span>
-
-<span class="n">base</span> <span class="o">=</span> <span class="n">eea_clean</span>
-<span class="n">series</span> <span class="o">=</span> <span class="p">{}</span>
-<span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">measure</span> <span class="ow">in</span> <span class="n">MEASURES</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-    <span class="n">st</span> <span class="o">=</span> <span class="n">pull_measure</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">measure</span><span class="p">,</span> <span class="s2">"20-99"</span><span class="p">)</span>
-    <span class="n">av</span> <span class="o">=</span> <span class="n">pull_measure</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">measure</span><span class="p">,</span> <span class="s2">"10"</span><span class="p">)</span>
-    <span class="n">series</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">_stationary_mt"</span><span class="p">]</span> <span class="o">=</span> <span class="n">st</span>
-    <span class="n">series</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">_aviation_mt"</span><span class="p">]</span> <span class="o">=</span> <span class="n">av</span>
-    <span class="n">series</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">_total_mt"</span><span class="p">]</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="n">av</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-<span class="n">cy</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">series</span><span class="p">)</span>
-<span class="n">cy</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"country_code"</span><span class="p">,</span> <span class="s2">"year"</span><span class="p">]</span>
-<span class="n">cy</span> <span class="o">=</span> <span class="n">cy</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
-<span class="n">cy</span><span class="p">[</span><span class="s2">"phase"</span><span class="p">]</span> <span class="o">=</span> <span class="n">cy</span><span class="p">[</span><span class="s2">"year"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">phase_of</span><span class="p">)</span>
-<span class="n">cy</span><span class="p">[</span><span class="s2">"country_name"</span><span class="p">]</span> <span class="o">=</span> <span class="n">cy</span><span class="p">[</span><span class="s2">"country_code"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">COUNTRY_NAMES</span><span class="p">)</span>
-<span class="n">cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"year"</span><span class="p">,</span> <span class="s2">"phase"</span><span class="p">,</span> <span class="s2">"country_code"</span><span class="p">,</span> <span class="s2">"country_name"</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span>
-    <span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cy</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"year"</span><span class="p">,</span> <span class="s2">"phase"</span><span class="p">,</span> <span class="s2">"country_code"</span><span class="p">,</span> <span class="s2">"country_name"</span><span class="p">)</span>
-<span class="p">]</span>
-<span class="n">cy</span> <span class="o">=</span> <span class="n">cy</span><span class="p">[</span><span class="n">cols</span><span class="p">]</span>
-
-<span class="n">out</span> <span class="o">=</span> <span class="n">cy</span>
-<span class="n">out</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">PROC</span> <span class="o">/</span> <span class="s2">"eu_ets_country_year.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Wrote data/processed/eu_ets_country_year.csv"</span><span class="p">,</span> <span class="n">out</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
-<span class="n">out</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=c6f08622">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Wrote data/processed/eu_ets_country_year.csv (672, 19)
 </pre>
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[14]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -9036,52 +8566,18 @@ charts without re-downloading 7.5 MB):</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=40e2026f">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ---- 2) long format for sector analysis ----</span>
-<span class="n">keep_measures</span> <span class="o">=</span> <span class="p">[</span><span class="n">MEASURES</span><span class="p">[</span><span class="s2">"verified"</span><span class="p">],</span> <span class="n">MEASURES</span><span class="p">[</span><span class="s2">"allocated"</span><span class="p">],</span> <span class="n">MEASURES</span><span class="p">[</span><span class="s2">"free"</span><span class="p">],</span> <span class="n">MEASURES</span><span class="p">[</span><span class="s2">"auctioned"</span><span class="p">]]</span>
-<span class="n">sub</span> <span class="o">=</span> <span class="n">eea_clean</span><span class="p">[</span><span class="n">eea_clean</span><span class="p">[</span><span class="s2">"citl_information"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">keep_measures</span><span class="p">)]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-<span class="n">sub</span> <span class="o">=</span> <span class="n">sub</span><span class="p">[</span><span class="o">~</span><span class="n">sub</span><span class="p">[</span><span class="s2">"main_activity_code"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">AGG_CODES</span><span class="p">)]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-<span class="n">sub</span><span class="p">[</span><span class="s2">"activity_label"</span><span class="p">]</span> <span class="o">=</span> <span class="n">sub</span><span class="p">[</span><span class="s2">"main_activity_code"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">ACTIVITY_NAMES</span><span class="p">)</span>
-<span class="n">sub</span><span class="p">[</span><span class="s2">"sector_group"</span><span class="p">]</span> <span class="o">=</span> <span class="n">sub</span><span class="p">[</span><span class="s2">"main_activity_code"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">SECTOR_GROUPS</span><span class="p">)</span>
-<span class="n">sub</span><span class="p">[</span><span class="s2">"measure"</span><span class="p">]</span> <span class="o">=</span> <span class="n">sub</span><span class="p">[</span><span class="s2">"citl_information"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">({</span><span class="n">v</span><span class="p">:</span> <span class="n">k</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">MEASURES</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
-<span class="n">sub</span><span class="p">[</span><span class="s2">"value_mt"</span><span class="p">]</span> <span class="o">=</span> <span class="n">sub</span><span class="p">[</span><span class="s2">"value"</span><span class="p">]</span> <span class="o">/</span> <span class="mf">1e6</span>
-<span class="n">long</span> <span class="o">=</span> <span class="n">sub</span><span class="p">[[</span><span class="s2">"year"</span><span class="p">,</span> <span class="s2">"phase"</span><span class="p">,</span> <span class="s2">"country_code"</span><span class="p">,</span> <span class="s2">"country_name"</span><span class="p">,</span> <span class="s2">"main_activity_code"</span><span class="p">,</span>
-            <span class="s2">"activity_label"</span><span class="p">,</span> <span class="s2">"sector_group"</span><span class="p">,</span> <span class="s2">"measure"</span><span class="p">,</span> <span class="s2">"value_mt"</span><span class="p">]]</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span>
-            <span class="p">[</span><span class="s2">"country_code"</span><span class="p">,</span> <span class="s2">"year"</span><span class="p">,</span> <span class="s2">"main_activity_code"</span><span class="p">,</span> <span class="s2">"measure"</span><span class="p">])</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">long</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">PROC</span> <span class="o">/</span> <span class="s2">"eu_ets_long.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Wrote data/processed/eu_ets_long.csv"</span><span class="p">,</span> <span class="n">long</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
-<span class="n">long</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=40e2026f">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Wrote data/processed/eu_ets_long.csv</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre> (25037, 9)
+<pre>Wrote data/processed/eu_ets_long.csv (25037, 9)
 </pre>
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[15]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -9180,41 +8676,23 @@ charts without re-downloading 7.5 MB):</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=23462a13">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ---- 3) cleaned Ember monthly prices ----</span>
-<span class="n">ember_m</span> <span class="o">=</span> <span class="n">ember_monthly</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-<span class="n">ember_m</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">ember_m</span><span class="p">[</span><span class="s2">"Date"</span><span class="p">])</span>
-<span class="n">ember_m</span><span class="p">[</span><span class="s2">"price_eur_mwh"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">ember_m</span><span class="p">[</span><span class="s2">"Price (EUR/MWhe)"</span><span class="p">],</span> <span class="n">errors</span><span class="o">=</span><span class="s2">"coerce"</span><span class="p">)</span>
-<span class="n">ember_clean</span> <span class="o">=</span> <span class="n">ember_m</span><span class="p">[[</span><span class="s2">"Country"</span><span class="p">,</span> <span class="s2">"ISO3 Code"</span><span class="p">,</span> <span class="s2">"date"</span><span class="p">,</span> <span class="s2">"price_eur_mwh"</span><span class="p">]]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
-<span class="n">ember_clean</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">PROC</span> <span class="o">/</span> <span class="s2">"ember_prices_monthly.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Wrote data/processed/ember_prices_monthly.csv"</span><span class="p">,</span> <span class="n">ember_clean</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span>
-      <span class="s2">"| nulls dropped:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">ember_m</span><span class="p">)</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">ember_clean</span><span class="p">))</span>
-<span class="n">ember_clean</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=23462a13">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Wrote data/processed/ember_prices_monthly.csv (3972, 4) | nulls dropped: 6
+<pre>Wrote data/processed/ember_prices_monthly.csv</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre> (3972, 4) | nulls dropped: 6
 </pre>
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[16]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -9288,40 +8766,18 @@ charts without re-downloading 7.5 MB):</p>
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="5.-Round-trip-verification">5. Round-trip verification<a class="anchor-link" href="#5.-Round-trip-verification">¶</a></h2><p>We read the processed files back and confirm shapes and a few aggregate numbers against well-known EU ETS
 figures (e.g. stationary emissions ≈ 2.0 Gt in 2005 and ≈ 1.0 Gt in 2024 — the widely quoted EEA totals).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2ddeef8e">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">cy2</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">PROC</span> <span class="o">/</span> <span class="s2">"eu_ets_country_year.csv"</span><span class="p">)</span>
-<span class="n">long2</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">PROC</span> <span class="o">/</span> <span class="s2">"eu_ets_long.csv"</span><span class="p">)</span>
-<span class="n">ember2</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">PROC</span> <span class="o">/</span> <span class="s2">"ember_prices_monthly.csv"</span><span class="p">,</span> <span class="n">parse_dates</span><span class="o">=</span><span class="p">[</span><span class="s2">"date"</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"country_year:"</span><span class="p">,</span> <span class="n">cy2</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="s2">"| long:"</span><span class="p">,</span> <span class="n">long2</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="s2">"| ember:"</span><span class="p">,</span> <span class="n">ember2</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
-
-<span class="n">eu_tot</span> <span class="o">=</span> <span class="n">cy2</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"year"</span><span class="p">)[</span><span class="s2">"verified_stationary_mt"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
-<span class="k">for</span> <span class="n">yr</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">2005</span><span class="p">,</span> <span class="mi">2007</span><span class="p">,</span> <span class="mi">2013</span><span class="p">,</span> <span class="mi">2020</span><span class="p">,</span> <span class="mi">2024</span><span class="p">,</span> <span class="mi">2025</span><span class="p">]:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"EU stationary verified emissions </span><span class="si">{</span><span class="n">yr</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">eu_tot</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">yr</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> Mt CO2"</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=2ddeef8e">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>country_year: (672, 19) | long: (25037, 9) | ember: (3972, 4)
 EU stationary verified emissions 2005: 2014 Mt CO2
@@ -9335,30 +8791,12 @@ EU stationary verified emissions 2025: 963 Mt CO2
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5609d888">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># quick per-source sanity: years and countries present</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Years:"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">cy2</span><span class="p">[</span><span class="s2">"year"</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Countries:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">cy2</span><span class="p">[</span><span class="s2">"country_code"</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Ember monthly date range:"</span><span class="p">,</span> <span class="n">ember2</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="o">.</span><span class="n">date</span><span class="p">(),</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">ember2</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">date</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Ember countries:"</span><span class="p">,</span> <span class="n">ember2</span><span class="p">[</span><span class="s2">"Country"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">())</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=5609d888">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Years: [np.int64(2005), np.int64(2006), np.int64(2007), np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2020), np.int64(2021), np.int64(2022), np.int64(2023), np.int64(2024), np.int64(2025)]
 Countries: 32
@@ -9374,8 +8812,7 @@ Ember countries: 32
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2><ul>
 <li>Cached the EEA EU ETS workbook (or mirror fallback) under <code>data/raw/eea_eu_ets/</code> and the Ember CSVs under <code>data/raw/</code>.</li>
 <li>Built and verified three clean datasets in <code>data/processed/</code>:<ul>

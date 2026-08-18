@@ -56,14 +56,16 @@ qualitatively with cited reference points (European Commission Carbon Market Rep
 python -m venv venv
 venv\Scripts\pip install -r requirements.txt
 
-# 2. execute & export everything (run from the repo root)
+# 2. execute & export everything as clean reports (charts + narrative, code hidden)
 foreach ($nb in @("01_data_download", "02_eda", "03_insights")) {
-  venv\Scripts\python -m jupyter nbconvert --to html --execute `
+  venv\Scripts\python -m jupyter nbconvert --to html --no-input --execute `
     --ExecutePreprocessor.timeout=600 --output-dir reports "notebooks\$nb.ipynb"
 }
 ```
 
 Notebooks are idempotent: they cache downloads and rebuild `data/processed/` from scratch on every run.
+The `.ipynb` files hold the full reproducible code; the `reports/*.html` are the clean
+chart-and-narrative exports (code stripped via `--no-input`) intended for GitHub Pages.
 
 ## Methodological notes & honest limitations
 
